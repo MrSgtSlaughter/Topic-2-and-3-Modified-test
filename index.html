@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topics 2 and 3 Unit Test</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Lexend', Arial, sans-serif;
+            font-size: 18px;
+            line-height: 2.0;
+            background-color: #f5f5f5;
+            color: #1a1a1a;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        body.high-contrast {
+            background-color: #000;
+            color: #ffff00;
+        }
+        
+        body.high-contrast .container {
+            background-color: #000;
+            color: #ffff00;
+            border: 3px solid #ffff00;
+        }
+        
+        body.high-contrast .settings-panel {
+            background-color: #000;
+            border: 3px solid #ffff00;
+        }
+        
+        body.high-contrast input, body.high-contrast select {
+            background-color: #fff;
+            color: #000;
+            border: 2px solid #ffff00;
+        }
+        
+        body.high-contrast .question {
+            background-color: #000;
+            border-left: 5px solid #ffff00;
+            color: #ffff00;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .settings-panel {
+            background-color: #e6f2ff;
+            border: 3px solid #0066cc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        
+        .settings-panel h2 {
+            margin-top: 0;
+            color: #0066cc;
+            font-size: 20px;
+        }
+        
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .setting-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .setting-item label {
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #0066cc;
+        }
+        
+        .setting-item select {
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #0066cc;
+            border-radius: 4px;
+            font-family: 'Lexend', Arial, sans-serif;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #0066cc;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .instructions {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-left: 5px solid #0066cc;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+        
+        .instructions h2 {
+            margin-top: 0;
+            color: #0066cc;
+            font-size: 20px;
+        }
+        
+        .instructions p {
+            margin: 10px 0;
+        }
+        
+        .form-section {
+            background-color: #fff9e6;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+            border: 2px solid #ffd700;
+        }
+        
+        .form-section h2 {
+            color: #cc8800;
+            margin-top: 0;
+            font-size: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+        
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            font-family: 'Lexend', Arial, sans-serif;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            line-height: 1.5;
+        }
+        
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #0066cc;
+            background-color: #fffacd;
+        }
+        
+        .question {
+            background-color: #f9f9f9;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #0066cc;
+            border-radius: 4px;
+        }
+        
+        .question-number {
+            font-weight: 700;
+            color: #0066cc;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+            font-size: 18px;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        
+        .option-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .option-label {
+            flex: 1;
+            cursor: pointer;
+            font-weight: 400;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+        }
+        
+        .option-label:hover {
+            background-color: #e8f4f8;
+        }
+        
+        .matching-container {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        
+        .matching-pair {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #0066cc;
+            border-radius: 4px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .matching-left {
+            flex: 0 0 200px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-weight: 700;
+            color: #0066cc;
+        }
+        
+        .match-term {
+            flex: 1;
+        }
+        
+        .hint-btn {
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            border: 2px solid #0066cc;
+            background-color: white;
+            color: #0066cc;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        
+        .hint-btn:hover {
+            background-color: #0066cc;
+            color: white;
+        }
+        
+        .hint-popup {
+            position: fixed;
+            background-color: #fff9e6;
+            border: 2px solid #cc8800;
+            border-radius: 4px;
+            padding: 12px;
+            max-width: 250px;
+            font-size: 14px;
+            color: #333;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            animation: slideIn 0.2s ease-in-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .match-select {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            font-family: 'Lexend', Arial, sans-serif;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        .match-select:focus {
+            outline: none;
+            border-color: #0066cc;
+            background-color: #fffacd;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            font-size: 18px;
+            font-family: 'Lexend', Arial, sans-serif;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            line-height: 1.8;
+            resize: vertical;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+            background-color: #fffacd;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-family: 'Lexend', Arial, sans-serif;
+            font-weight: 700;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .submit-btn {
+            background-color: #00aa00;
+            color: white;
+        }
+        
+        .submit-btn:hover {
+            background-color: #009900;
+        }
+        
+        .reset-btn {
+            background-color: #cc0000;
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background-color: #990000;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #ccc;
+            color: #666;
+            font-size: 16px;
+        }
+        
+        .key-term {
+            background-color: #fffacd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+                font-size: 16px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="settings-panel">
+            <h2>⚙️ Customize Your Test Display</h2>
+            <div class="settings-grid">
+                <div class="setting-item">
+                    <label for="fontSizeSelect">📝 Text Size</label>
+                    <select id="fontSizeSelect">
+                        <option value="small">Small</option>
+                        <option value="normal" selected>Normal</option>
+                        <option value="large">Large</option>
+                        <option value="extra-large">Extra Large</option>
+                    </select>
+                </div>
+                
+                <div class="setting-item">
+                    <label for="lineSpacingSelect">📏 Line Spacing</label>
+                    <select id="lineSpacingSelect">
+                        <option value="1.5">Single Space (1.5)</option>
+                        <option value="2.0" selected>Double Space (2.0)</option>
+                        <option value="2.5">Extra Space (2.5)</option>
+                    </select>
+                </div>
+                
+                <div class="setting-item">
+                    <label for="fontSelect">🔤 Font Type</label>
+                    <select id="fontSelect">
+                        <option value="lexend" selected>Dyslexia-Friendly (Lexend)</option>
+                        <option value="arial">Standard (Arial)</option>
+                        <option value="georgia">Serif (Georgia)</option>
+                    </select>
+                </div>
+                
+                <div class="setting-item">
+                    <label for="contrastSelect">🎨 Color Contrast</label>
+                    <select id="contrastSelect">
+                        <option value="normal" selected>Normal</option>
+                        <option value="high">High Contrast</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <h1>Topics 2 and 3 Unit Test</h1>
+        
+        <div class="instructions">
+            <h2>How to Complete This Test</h2>
+            <p><strong>Time Allowed:</strong> Extended time as needed</p>
+            <p><strong>Instructions:</strong> Read each question carefully. Select the best answer for each question. For matching questions, select the correct match from the dropdown.</p>
+            <p><strong>After completing the test:</strong> Click the green "SUBMIT TEST" button at the bottom. This will send your answers to your teacher.</p>
+        </div>
+        
+        <form id="testForm">
+            <div class="form-section">
+                <h2>Your Information</h2>
+                
+                <div class="form-group">
+                    <label for="firstName">First Name (required)</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="lastName">Last Name (required)</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="hour">Hour (required)</label>
+                    <select id="hour" name="hour" required>
+                        <option value="">-- Select Your Hour --</option>
+                        <option value="1st Hour">1st Hour</option>
+                        <option value="2nd Hour">2nd Hour</option>
+                        <option value="5th Hour">5th Hour</option>
+                        <option value="6th Hour">6th Hour</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Question 1 -->
+            <div class="question">
+                <div class="question-number">Question 1 of 19</div>
+                <div class="question-text">Sumer is important in world history because it was...</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q1_a" name="q1" value="the world's first civilization." required>
+                        <label for="q1_a" class="option-label">The world's first civilization</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q1_b" name="q1" value="where human beings evolved.">
+                        <label for="q1_b" class="option-label">Where human beings evolved</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q1_c" name="q1" value="where the first fishing villages developed.">
+                        <label for="q1_c" class="option-label">Where the first fishing villages developed</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q1_d" name="q1" value="the world's largest empire.">
+                        <label for="q1_d" class="option-label">The world's largest empire</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 2 -->
+            <div class="question">
+                <div class="question-number">Question 2 of 19</div>
+                <div class="question-text">What led to the conquest of Sumer?</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q2_a" name="q2" value="the unification of city-states" required>
+                        <label for="q2_a" class="option-label">The unification of city-states</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q2_b" name="q2" value="the peace among city-states">
+                        <label for="q2_b" class="option-label">The peace among city-states</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q2_c" name="q2" value="the fighting among city-states">
+                        <label for="q2_c" class="option-label">The fighting among city-states</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q2_d" name="q2" value="the wealth of city-states">
+                        <label for="q2_d" class="option-label">The wealth of city-states</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 3 -->
+            <div class="question">
+                <div class="question-number">Question 3 of 19</div>
+                <div class="question-text">The official religion of the Persian Empire was...</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q3_a" name="q3" value="Judaism" required>
+                        <label for="q3_a" class="option-label">Judaism</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q3_b" name="q3" value="Buddhism">
+                        <label for="q3_b" class="option-label">Buddhism</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q3_c" name="q3" value="Brahmanism">
+                        <label for="q3_c" class="option-label">Brahmanism</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q3_d" name="q3" value="Zoroastrianism">
+                        <label for="q3_d" class="option-label">Zoroastrianism</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 4 -->
+            <div class="question">
+                <div class="question-number">Question 4 of 19</div>
+                <div class="question-text">The Phoenician alphabet was based on...</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q4_a" name="q4" value="syllables" required>
+                        <label for="q4_a" class="option-label">Syllables</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q4_b" name="q4" value="words">
+                        <label for="q4_b" class="option-label">Words</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q4_c" name="q4" value="vowels">
+                        <label for="q4_c" class="option-label">Vowels</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q4_d" name="q4" value="sounds">
+                        <label for="q4_d" class="option-label">Sounds</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 5 -->
+            <div class="question">
+                <div class="question-number">Question 5 of 19</div>
+                <div class="question-text">Sargon created the world's first empire by...</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q5_a" name="q5" value="defeating Hammurabi in battle" required>
+                        <label for="q5_a" class="option-label">Defeating Hammurabi in battle</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q5_b" name="q5" value="destroying the city-state of Ur">
+                        <label for="q5_b" class="option-label">Destroying the city-state of Ur</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q5_c" name="q5" value="uniting Akkadian and Babylonian lands">
+                        <label for="q5_c" class="option-label">Uniting Akkadian and Babylonian lands</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q5_d" name="q5" value="conquering Mesopotamian city-states">
+                        <label for="q5_d" class="option-label">Conquering Mesopotamian city-states</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 6 -->
+            <div class="question">
+                <div class="question-number">Question 6 of 19</div>
+                <div class="question-text">The term <span class="key-term">Mesopotamia</span> refers to land between...</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q6_a" name="q6" value="Sumer and Egypt" required>
+                        <label for="q6_a" class="option-label">Sumer and Egypt</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q6_b" name="q6" value="Uruk and Ur">
+                        <label for="q6_b" class="option-label">Uruk and Ur</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q6_c" name="q6" value="the Arabian peninsula and the Sinai peninsula">
+                        <label for="q6_c" class="option-label">The Arabian peninsula and the Sinai peninsula</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q6_d" name="q6" value="the Tigris and Euphrates rivers">
+                        <label for="q6_d" class="option-label">The Tigris and Euphrates rivers</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 7 -->
+            <div class="question">
+                <div class="question-number">Question 7 of 19</div>
+                <div class="question-text">A <span class="key-term">ziggurat</span> is a type of...</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q7_a" name="q7" value="epic poem" required>
+                        <label for="q7_a" class="option-label">Epic poem</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q7_b" name="q7" value="writing">
+                        <label for="q7_b" class="option-label">Writing</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q7_c" name="q7" value="religious ceremony">
+                        <label for="q7_c" class="option-label">Religious ceremony</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q7_d" name="q7" value="building">
+                        <label for="q7_d" class="option-label">Building</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 8 -->
+            <div class="question">
+                <div class="question-number">Question 8 of 19</div>
+                <div class="question-text">In <span class="key-term">cuneiform</span>, Sumerian scribes used what to represent words, sounds, or ideas?</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q8_a" name="q8" value="the first alphabet" required>
+                        <label for="q8_a" class="option-label">The first alphabet</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q8_b" name="q8" value="numbers">
+                        <label for="q8_b" class="option-label">Numbers</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q8_c" name="q8" value="wedge-shaped symbols">
+                        <label for="q8_c" class="option-label">Wedge-shaped symbols</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q8_d" name="q8" value="simple pictures">
+                        <label for="q8_d" class="option-label">Simple pictures</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 9 -->
+            <div class="question">
+                <div class="question-number">Question 9 of 19</div>
+                <div class="question-text">Who were the <span class="key-term">Immortals</span>?</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q9_a" name="q9" value="a group of gods worshipped by the Assyrians" required>
+                        <label for="q9_a" class="option-label">A group of gods worshipped by the Assyrians</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q9_b" name="q9" value="a group of gods worshipped by the Persians">
+                        <label for="q9_b" class="option-label">A group of gods worshipped by the Persians</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q9_c" name="q9" value="Assyrian soldiers who died in battle">
+                        <label for="q9_c" class="option-label">Assyrian soldiers who died in battle</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q9_d" name="q9" value="an elite group of the Persian standing army">
+                        <label for="q9_d" class="option-label">An elite group of the Persian standing army</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 10 -->
+            <div class="question">
+                <div class="question-number">Question 10 of 19</div>
+                <div class="question-text">What is a <span class="key-term">stele</span>?</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q10_a" name="q10" value="a cylinder seal" required>
+                        <label for="q10_a" class="option-label">A cylinder seal</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q10_b" name="q10" value="a colorful decorative tile">
+                        <label for="q10_b" class="option-label">A colorful decorative tile</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q10_c" name="q10" value="a carved stone slab or pillar">
+                        <label for="q10_c" class="option-label">A carved stone slab or pillar</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q10_d" name="q10" value="a temple on top of a ziggurat">
+                        <label for="q10_d" class="option-label">A temple on top of a ziggurat</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 11 -->
+            <div class="question">
+                <div class="question-number">Question 11 of 19</div>
+                <div class="question-text">The goods made and shipped by Phoenicians to other lands are called...</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q11_a" name="q11" value="tribute" required>
+                        <label for="q11_a" class="option-label">Tribute</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q11_b" name="q11" value="resources">
+                        <label for="q11_b" class="option-label">Resources</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q11_c" name="q11" value="exports">
+                        <label for="q11_c" class="option-label">Exports</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q11_d" name="q11" value="imports">
+                        <label for="q11_d" class="option-label">Imports</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 12 -->
+            <div class="question">
+                <div class="question-number">Question 12 of 19</div>
+                <div class="question-text">Why were the Phoenicians able to spread their culture over a wide area?</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q12_a" name="q12" value="Phoenician armies imposed Phoenician culture throughout the region" required>
+                        <label for="q12_a" class="option-label">Phoenician armies imposed Phoenician culture throughout the region</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q12_b" name="q12" value="Phoenicia had many natural resources that were desirable to other countries">
+                        <label for="q12_b" class="option-label">Phoenicia had many natural resources that were desirable to other countries</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q12_c" name="q12" value="The Phoenician cavalry could cover more ground faster than foot soldiers">
+                        <label for="q12_c" class="option-label">The Phoenician cavalry could cover more ground faster than foot soldiers</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q12_d" name="q12" value="Phoenician sailors traded with other cities in the Mediterranean region">
+                        <label for="q12_d" class="option-label">Phoenician sailors traded with other cities in the Mediterranean region</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 13 -->
+            <div class="question">
+                <div class="question-number">Question 13 of 19</div>
+                <div class="question-text">The soil of the Nile River Valley is best described as...</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q13_a" name="q13" value="fertile" required>
+                        <label for="q13_a" class="option-label">Fertile (good for growing crops)</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q13_b" name="q13" value="dry">
+                        <label for="q13_b" class="option-label">Dry</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q13_c" name="q13" value="rocky">
+                        <label for="q13_c" class="option-label">Rocky</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q13_d" name="q13" value="barren">
+                        <label for="q13_d" class="option-label">Barren (unable to grow crops)</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 14 - Matching -->
+            <div class="question">
+                <div class="question-number">Question 14 of 19</div>
+                <div class="question-text">Match each item on the left with the correct description on the right.</div>
+                <p style="font-weight: 400; color: #666; font-size: 16px;">Select the correct match from the dropdown for each item.</p>
+                <div class="matching-container">
+                    <div class="matching-pair">
+                        <div class="matching-left">
+                            <span class="match-term">Sumer</span>
+                            <button type="button" class="hint-btn" onclick="showHint(this, 'Ancient civilization in Mesopotamia, known for being the world\'s first civilization')">?</button>
+                        </div>
+                        <select name="q14_sumer" required class="match-select">
+                            <option value="">-- Choose an answer --</option>
+                            <option value="The Phoenician system of writing based on sounds">The Phoenician system of writing based on sounds</option>
+                            <option value="Ancient civilization in Mesopotamia, the world's first civilization">Ancient civilization in Mesopotamia, the world's first civilization</option>
+                            <option value="A step pyramid used for religious purposes">A step pyramid used for religious purposes</option>
+                            <option value="A carved stone slab or pillar with inscriptions">A carved stone slab or pillar with inscriptions</option>
+                            <option value="An elite group of Persian soldiers">An elite group of Persian soldiers</option>
+                        </select>
+                    </div>
+                    
+                    <div class="matching-pair">
+                        <div class="matching-left">
+                            <span class="match-term">Ziggurat</span>
+                            <button type="button" class="hint-btn" onclick="showHint(this, 'A step pyramid used for religious ceremonies and worship')">?</button>
+                        </div>
+                        <select name="q14_ziggurat" required class="match-select">
+                            <option value="">-- Choose an answer --</option>
+                            <option value="The Phoenician system of writing based on sounds">The Phoenician system of writing based on sounds</option>
+                            <option value="Ancient civilization in Mesopotamia, the world's first civilization">Ancient civilization in Mesopotamia, the world's first civilization</option>
+                            <option value="A step pyramid used for religious purposes">A step pyramid used for religious purposes</option>
+                            <option value="A carved stone slab or pillar with inscriptions">A carved stone slab or pillar with inscriptions</option>
+                            <option value="An elite group of Persian soldiers">An elite group of Persian soldiers</option>
+                        </select>
+                    </div>
+                    
+                    <div class="matching-pair">
+                        <div class="matching-left">
+                            <span class="match-term">Phoenician Alphabet</span>
+                            <button type="button" class="hint-btn" onclick="showHint(this, 'An alphabet system based on sounds that spread throughout the Mediterranean')">?</button>
+                        </div>
+                        <select name="q14_alphabet" required class="match-select">
+                            <option value="">-- Choose an answer --</option>
+                            <option value="The Phoenician system of writing based on sounds">The Phoenician system of writing based on sounds</option>
+                            <option value="Ancient civilization in Mesopotamia, the world's first civilization">Ancient civilization in Mesopotamia, the world's first civilization</option>
+                            <option value="A step pyramid used for religious purposes">A step pyramid used for religious purposes</option>
+                            <option value="A carved stone slab or pillar with inscriptions">A carved stone slab or pillar with inscriptions</option>
+                            <option value="An elite group of Persian soldiers">An elite group of Persian soldiers</option>
+                        </select>
+                    </div>
+                    
+                    <div class="matching-pair">
+                        <div class="matching-left">
+                            <span class="match-term">Stele</span>
+                            <button type="button" class="hint-btn" onclick="showHint(this, 'A stone object carved with writing or images to record important information')">?</button>
+                        </div>
+                        <select name="q14_stele" required class="match-select">
+                            <option value="">-- Choose an answer --</option>
+                            <option value="The Phoenician system of writing based on sounds">The Phoenician system of writing based on sounds</option>
+                            <option value="Ancient civilization in Mesopotamia, the world's first civilization">Ancient civilization in Mesopotamia, the world's first civilization</option>
+                            <option value="A step pyramid used for religious purposes">A step pyramid used for religious purposes</option>
+                            <option value="A carved stone slab or pillar with inscriptions">A carved stone slab or pillar with inscriptions</option>
+                            <option value="An elite group of Persian soldiers">An elite group of Persian soldiers</option>
+                        </select>
+                    </div>
+                    
+                    <div class="matching-pair">
+                        <div class="matching-left">
+                            <span class="match-term">The Immortals</span>
+                            <button type="button" class="hint-btn" onclick="showHint(this, 'An elite Persian military unit known for being very skilled and dedicated')">?</button>
+                        </div>
+                        <select name="q14_immortals" required class="match-select">
+                            <option value="">-- Choose an answer --</option>
+                            <option value="The Phoenician system of writing based on sounds">The Phoenician system of writing based on sounds</option>
+                            <option value="Ancient civilization in Mesopotamia, the world's first civilization">Ancient civilization in Mesopotamia, the world's first civilization</option>
+                            <option value="A step pyramid used for religious purposes">A step pyramid used for religious purposes</option>
+                            <option value="A carved stone slab or pillar with inscriptions">A carved stone slab or pillar with inscriptions</option>
+                            <option value="An elite group of Persian soldiers">An elite group of Persian soldiers</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 15 -->
+            <div class="question">
+                <div class="question-number">Question 15 of 19</div>
+                <div class="question-text">Because there was less land to farm in Kush than in Egypt...</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q15_a" name="q15" value="Kushites were more motivated to trade" required>
+                        <label for="q15_a" class="option-label">Kushites were more motivated to trade</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q15_b" name="q15" value="many Kushites moved to Egypt">
+                        <label for="q15_b" class="option-label">Many Kushites moved to Egypt</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q15_c" name="q15" value="Kushites became accomplished sailors on the Nile">
+                        <label for="q15_c" class="option-label">Kushites became accomplished sailors on the Nile</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q15_d" name="q15" value="Kushites sold their surplus grain to Egypt">
+                        <label for="q15_d" class="option-label">Kushites sold their surplus grain to Egypt</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 16 -->
+            <div class="question">
+                <div class="question-number">Question 16 of 19</div>
+                <div class="question-text">What effect did continued trade with Egypt have on Kush civilization?</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q16_a" name="q16" value="Kushites adopted many of the elements of Egyptian culture" required>
+                        <label for="q16_a" class="option-label">Kushites adopted many of the elements of Egyptian culture</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q16_b" name="q16" value="Kushites learned to navigate the Nile River">
+                        <label for="q16_b" class="option-label">Kushites learned to navigate the Nile River</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q16_c" name="q16" value="Kushites stopped trading with other African kingdoms">
+                        <label for="q16_c" class="option-label">Kushites stopped trading with other African kingdoms</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q16_d" name="q16" value="Kushites wanted to leave their country and move to Egypt">
+                        <label for="q16_d" class="option-label">Kushites wanted to leave their country and move to Egypt</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 17 -->
+            <div class="question">
+                <div class="question-number">Question 17 of 19</div>
+                <div class="question-text">What protected Egypt from enemy attacks?</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q17_a" name="q17" value="seas" required>
+                        <label for="q17_a" class="option-label">Seas</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q17_b" name="q17" value="deserts">
+                        <label for="q17_b" class="option-label">Deserts</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q17_c" name="q17" value="cataracts">
+                        <label for="q17_c" class="option-label">Cataracts (waterfalls on the Nile)</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q17_d" name="q17" value="all of the above">
+                        <label for="q17_d" class="option-label">All of the above</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 18 -->
+            <div class="question">
+                <div class="question-number">Question 18 of 19</div>
+                <div class="question-text">Why did Egyptians use canals (waterways)?</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q18_a" name="q18" value="To prevent travel" required>
+                        <label for="q18_a" class="option-label">To prevent travel</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q18_b" name="q18" value="To help with irrigation and trade">
+                        <label for="q18_b" class="option-label">To help with irrigation (watering crops) and trade</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q18_c" name="q18" value="To protect from enemy attacks">
+                        <label for="q18_c" class="option-label">To protect from enemy attacks</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q18_d" name="q18" value="To kill off crop production">
+                        <label for="q18_d" class="option-label">To kill off crop production</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Question 19 -->
+            <div class="question">
+                <div class="question-number">Question 19 of 19</div>
+                <div class="question-text">Egypt's "Black Land" was caused by...</div>
+                <div class="options">
+                    <div class="option-wrapper">
+                        <input type="radio" id="q19_a" name="q19" value="the damming of the Nile River" required>
+                        <label for="q19_a" class="option-label">The damming of the Nile River</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q19_b" name="q19" value="pollution created by farmers">
+                        <label for="q19_b" class="option-label">Pollution created by farmers</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q19_c" name="q19" value="the deserts surrounding the Nile">
+                        <label for="q19_c" class="option-label">The deserts surrounding the Nile</label>
+                    </div>
+                    <div class="option-wrapper">
+                        <input type="radio" id="q19_d" name="q19" value="yearly flooding of the Nile">
+                        <label for="q19_d" class="option-label">Yearly flooding of the Nile</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Final short answer -->
+            <div class="question">
+                <div class="question-number">Bonus Question</div>
+                <div class="question-text">How did the development of hieroglyphics and the invention of papyrus lead to the growth of civilization in Egypt?</div>
+                <p style="font-weight: 400; color: #666; font-size: 16px;">Write your answer in the box below. Use complete sentences.</p>
+                <textarea id="bonusQuestion" name="bonusQuestion" placeholder="Type your answer here..."></textarea>
+            </div>
+            
+            <div class="button-group">
+                <button type="submit" class="submit-btn">SUBMIT TEST</button>
+                <button type="reset" class="reset-btn">CLEAR ANSWERS</button>
+            </div>
+        </form>
+        
+        <div class="footer">
+            <p>This test will be sent to your teacher when you click SUBMIT TEST.</p>
+            <p>Make sure to fill in your name and hour before submitting!</p>
+        </div>
+    </div>
+    
+    <script>
+        // Hint functionality
+        function showHint(button, hintText) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            // Remove existing hint if present
+            const existingHint = document.querySelector('.hint-popup');
+            if (existingHint) {
+                existingHint.remove();
+            }
+            
+            // Create hint popup
+            const hintPopup = document.createElement('div');
+            hintPopup.className = 'hint-popup';
+            hintPopup.textContent = hintText;
+            
+            // Position near button
+            const rect = button.getBoundingClientRect();
+            hintPopup.style.left = (rect.left + window.scrollX) + 'px';
+            hintPopup.style.top = (rect.bottom + window.scrollY + 5) + 'px';
+            
+            document.body.appendChild(hintPopup);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                hintPopup.remove();
+            }, 5000);
+            
+            // Also remove on click elsewhere
+            document.addEventListener('click', function removeHint() {
+                hintPopup.remove();
+                document.removeEventListener('click', removeHint);
+            });
+        }
+        
+        // Accessibility Settings
+        const fontSizeSelect = document.getElementById('fontSizeSelect');
+        const lineSpacingSelect = document.getElementById('lineSpacingSelect');
+        const fontSelect = document.getElementById('fontSelect');
+        const contrastSelect = document.getElementById('contrastSelect');
+        
+        const fontSizeMap = {
